@@ -115,7 +115,7 @@ Protobject.initialize([
 - The **secondary page** (`button.html`) provides a button interface.
 - When the button is pressed, it sends a `true` message to `index.html`, turning the lamp red.
 - When the button is released, it sends a `false` message, turning the lamp off.
-- A **plus icon (+)** appears on the main page to allow secondary pages to connect.
+- A **plus icon (+)** appears on the main page to allow secondary pages to connect (e.g., using a QR code or a link).
 
 ## Communication Between Devices
 
