@@ -12,10 +12,10 @@ Welcome to the documentation for [**Protobject Framework**], designed to build p
 
 To include Protobject Framework you have to put the following code below <body> tag in any HTML page:
 
-'''html
+```html
     <script src="https://app.protobject.com/framework/p.js"></script>
     <script src="config.js"></script>
-'''
+```
 
 ## Communication between Devices
 
