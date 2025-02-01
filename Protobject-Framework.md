@@ -10,7 +10,7 @@ Welcome to the documentation for [**Protobject Framework**], designed to build p
 
 ## Getting Started
 
-To include Protobject Framework you have to put the following code below <body> tag in any HTML page:
+To include Protobject Framework you have to put the following code below `body` tag in any HTML page:
 
 ```html
 <script src="https://app.protobject.com/framework/p.js"></script>
