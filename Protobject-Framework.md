@@ -13,8 +13,29 @@ Welcome to the documentation for [**Protobject Framework**], designed to build p
 To include Protobject Framework you have to put the following code below <body> tag in any HTML page:
 
 ```html
-    <script src="https://app.protobject.com/framework/p.js"></script>
-    <script src="config.js"></script>
+<script src="https://app.protobject.com/framework/p.js"></script>
+<script src="config.js"></script>
+```
+
+The config.js let developers configure the main page, and secondary pages. The main page show a plus icon (+) on the right side to let secondary pages connect to the main page.
+
+An example of config.js is the following:
+
+```javascript
+Protobject.initialize([
+  { 
+    name: "Button",
+    page: "button.html",
+  },
+  { 
+    name: "Lamp",
+    page: "index.html",
+    main: true, //index.html is the main page and show (+) icon
+  }
+]);
+
+ 
+
 ```
 
 ## Communication between Devices
