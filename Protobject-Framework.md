@@ -10,7 +10,7 @@ Welcome to the documentation for **Protobject Framework**, a system designed for
 
 ## Getting Started
 
-To use the Protobject Framework in an HTML page, include the following scripts just before the closing `</body>` tag:
+To use the Protobject Framework in an HTML page, include the following scripts just below the `<body>` tag:
 
 ```html
 <script src="https://app.protobject.com/framework/p.js"></script>
