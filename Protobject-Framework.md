@@ -6,7 +6,7 @@
 
 ---
 
-Welcome to the documentation for [**Protobject Framework**], designed to build physical, distributed and advanced interactive systems. Protobject Framework allows you to use HTML6, CSS and JavaScript to program your applications, enabling flexibility and power in creating interactive components. These components can be programmed across different devices, facilitating complex and distributed system development.
+Welcome to the documentation for [**Protobject Framework**], designed to build physical, distributed and advanced interactive systems. Protobject Framework allows you to use HTML5, CSS and JavaScript to program your applications, enabling flexibility and power in creating interactive components. These components can be programmed across different devices, facilitating complex and distributed system development.
 
 ## Getting Started
 
