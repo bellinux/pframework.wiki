@@ -1,48 +1,141 @@
-
 - [Getting Started](#getting-started)
-- [Communication between Devices](#communication-between-devices)
-- [Available components](#available-components)
-- [Example usage](#example-usage)
+- [Communication Between Devices](#communication-between-devices)
+- [Available Components](#available-components)
 
 ---
 
-Welcome to the documentation for [**Protobject Framework**], designed to build physical, distributed and advanced interactive systems. Protobject Framework allows you to use HTML5, CSS and JavaScript to program your applications, enabling flexibility and power in creating interactive components. These components can be programmed across different devices, facilitating complex and distributed system development.
+# Protobject Framework Documentation
+
+Welcome to the documentation for **Protobject Framework**, a system designed for building physical, distributed, and interactive applications. With Protobject Framework, you can use HTML5, CSS, and JavaScript to create interactive components across multiple devices, enabling the development of complex distributed systems.
 
 ## Getting Started
 
-To include Protobject Framework you have to put the following code below `body` tag in any HTML page:
+To use the Protobject Framework in an HTML page, include the following scripts just before the closing `</body>` tag:
 
 ```html
 <script src="https://app.protobject.com/framework/p.js"></script>
 <script src="config.js"></script>
 ```
 
-The config.js let developers configure the main page, and secondary pages. The main page show a plus icon (+) on the right side to let secondary pages connect to the main page.
+The `config.js` file is used to configure the pages of your interactive application. Below is an example that defines a simple prototype, where a button controls a lamp by turning it on and off.
 
-An example of config.js is the following:
+### Example `config.js`
 
 ```javascript
 Protobject.initialize([
-  { 
+  {
     name: "Button",
     page: "button.html",
   },
-  { 
+  {
     name: "Lamp",
     page: "index.html",
-    main: true, //index.html is the main page and show (+) icon
+    main: true // Marks index.html as the main page
   }
 ]);
-
- 
-
 ```
 
-## Communication between Devices
+### Example `index.html` (Lamp Page)
 
-Each project in Protobject Code consists of multiple source files, each corresponding to a different device (smartphone, tablet, PC). These source files can have either `.js` or `.py` extensions, depending on the language used. This allows for the use of both JavaScript and Python within the same project. For example, a `.js` file on one device will use JavaScript, while a `.py` file on another device will use Python.
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lamp</title>
+  </head>
+  <body>
+    <script src="https://app.protobject.com/framework/p.js"></script>
+    <script src="config.js"></script>
+    <script>
+      // Create a Lamp component
+      const lamp = new Protobject.Lamp({
+        width: "100%",
+        height: "100%",
+        top: "0px",
+        left: "0px",
+        zIndex: 5
+      });
 
-Devices can send and receive messages from each other using the [Protobject Communication API](Protobject-Communication-API). This facilitates seamless communication and interaction between different components of your interactive application.
+      // Listen for messages and update lamp state
+      Protobject.Core.onReceived(function (message) {
+        if (message) {
+          lamp.setColor({ r: 255, g: 0, b: 0 }); // Turn lamp red when button is pressed
+        } else {
+          lamp.setColor({ r: 0, g: 0, b: 0 }); // Turn lamp off when button is released
+        }
+      });
+    </script>
+  </body>
+</html>
+```
 
-## Available components
-Components are displayed in the right sidebar.
+### Example `button.html` (Button Page)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button</title>
+  </head>
+  <body>
+    <script src="https://app.protobject.com/framework/p.js"></script>
+    <script src="config.js"></script>
+    <script>
+      // Create a Button component
+      const button = new Protobject.Button({
+        text: "Click Me",
+        style: {
+          backgroundColor: "blue",
+          color: "white",
+          padding: "10px 20px"
+        }
+      });
+
+      // Send a message when button is pressed
+      button.onPressed(() => {
+        Protobject.Core.send(true).to("index.html");
+      });
+
+      // Send a message when button is released
+      button.onRelease(() => {
+        Protobject.Core.send(false).to("index.html");
+      });
+    </script>
+  </body>
+</html>
+```
+
+### How It Works
+
+- The **main page** (`index.html`) displays a lamp.
+- The **secondary page** (`button.html`) provides a button interface.
+- When the button is pressed, it sends a `true` message to `index.html`, turning the lamp red.
+- When the button is released, it sends a `false` message, turning the lamp off.
+- A **plus icon (+)** appears on the main page to allow secondary pages to connect.
+
+## Communication Between Devices
+
+Protobject applications consist of one main page and multiple secondary pages, which may run on different devices such as smartphones, tablets, or PCs.
+
+Devices can communicate by sending and receiving messages using the **Protobject Communication API**.
+
+Example of message transmission:
+
+```javascript
+Protobject.Core.send(true).to("index.html");
+```
+
+- This sends `true` to `index.html`, triggering the lamp to turn on.
+- The `index.html` page listens for incoming messages using `Protobject.Core.onReceived` and updates the lamp accordingly.
+
+This mechanism allows seamless interaction between different components in the system.
+
+## Available Components
+
+In addition to buttons and lamps, the Protobject Framework offers a variety of interactive components. You can find all available components listed in the right sidebar of the documentation.
+
+For more details on each component, refer to the [Protobject Component Reference].
